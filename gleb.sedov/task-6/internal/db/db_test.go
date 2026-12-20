@@ -1,4 +1,4 @@
-package db
+package db_test
 
 import (
 	"errors"
@@ -7,6 +7,8 @@ import (
 	"testing"
 
 	"github.com/DATA-DOG/go-sqlmock"
+
+	"task-6/internal/db"
 )
 
 var (
@@ -15,13 +17,17 @@ var (
 )
 
 func TestDBServiceGetNames(t *testing.T) {
-	testGetNames(t, "SELECT name FROM users", func(service DBService) ([]string, error) {
+	t.Parallel()
+
+	testGetNames(t, "SELECT name FROM users", func(service db.DBService) ([]string, error) {
 		return service.GetNames()
 	})
 }
 
 func TestDBServiceGetUniqueNames(t *testing.T) {
-	testGetNames(t, "SELECT DISTINCT name FROM users", func(service DBService) ([]string, error) {
+	t.Parallel()
+
+	testGetNames(t, "SELECT DISTINCT name FROM users", func(service db.DBService) ([]string, error) {
 		return service.GetUniqueNames()
 	})
 }
@@ -29,7 +35,7 @@ func TestDBServiceGetUniqueNames(t *testing.T) {
 func testGetNames(
 	t *testing.T,
 	query string,
-	get func(DBService) ([]string, error),
+	get func(db.DBService) ([]string, error),
 ) {
 	t.Helper()
 
@@ -75,6 +81,8 @@ func testGetNames(
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
 			sqlDB, mock, err := sqlmock.New()
 			if err != nil {
 				t.Fatalf("creating sqlmock: %v", err)
@@ -89,7 +97,7 @@ func testGetNames(
 				expectation.WillReturnRows(test.rows).RowsWillBeClosed()
 			}
 
-			service := New(sqlDB)
+			service := db.New(sqlDB)
 
 			got, err := get(service)
 

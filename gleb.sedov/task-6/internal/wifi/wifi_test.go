@@ -15,6 +15,8 @@ import (
 var errWiFiUnavailable = errors.New("wifi unavailable")
 
 func TestWiFiServiceGetAddresses(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		interfaces []*wifi.Interface
@@ -51,6 +53,8 @@ func TestWiFiServiceGetAddresses(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
 			mockWiFi := NewMockWiFiHandle(t)
 
 			mockWiFi.On("Interfaces").
@@ -63,8 +67,9 @@ func TestWiFiServiceGetAddresses(t *testing.T) {
 
 			if test.callError != nil {
 				require.Error(t, err)
-				assert.ErrorIs(t, err, test.callError)
+				require.ErrorIs(t, err, test.callError)
 				assert.Contains(t, err.Error(), "getting interfaces")
+
 				return
 			}
 
@@ -75,6 +80,8 @@ func TestWiFiServiceGetAddresses(t *testing.T) {
 }
 
 func TestWiFiServiceGetNames(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name       string
 		interfaces []*wifi.Interface
@@ -103,6 +110,8 @@ func TestWiFiServiceGetNames(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+
 			mockWiFi := NewMockWiFiHandle(t)
 
 			mockWiFi.On("Interfaces").
@@ -115,8 +124,9 @@ func TestWiFiServiceGetNames(t *testing.T) {
 
 			if test.callError != nil {
 				require.Error(t, err)
-				assert.ErrorIs(t, err, test.callError)
+				require.ErrorIs(t, err, test.callError)
 				assert.Contains(t, err.Error(), "getting interfaces")
+
 				return
 			}
 
