@@ -4,11 +4,10 @@ import (
 	"errors"
 	"reflect"
 	"strings"
+	"task-6/internal/db"
 	"testing"
 
 	"github.com/DATA-DOG/go-sqlmock"
-
-	"task-6/internal/db"
 )
 
 var (
