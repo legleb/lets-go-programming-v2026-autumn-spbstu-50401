@@ -6,8 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"task-6/internal/db"
 	"github.com/DATA-DOG/go-sqlmock"
+
+	"task-6/internal/db"
 )
 
 var (
