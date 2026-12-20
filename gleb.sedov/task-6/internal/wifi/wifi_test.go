@@ -9,7 +9,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	wifiMocks "task-6/internal/wifi"
 	wifiService "task-6/internal/wifi"
 )
 
@@ -52,10 +51,9 @@ func TestWiFiServiceGetAddresses(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			mockWiFi := wifiMocks.NewMockWiFiHandle(t)
+			mockWiFi := NewMockWiFiHandle(t)
 
-			mockWiFi.EXPECT().
-				Interfaces().
+			mockWiFi.On("Interfaces").
 				Return(test.interfaces, test.callError).
 				Once()
 
@@ -105,10 +103,9 @@ func TestWiFiServiceGetNames(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			mockWiFi := wifiMocks.NewMockWiFiHandle(t)
+			mockWiFi := NewMockWiFiHandle(t)
 
-			mockWiFi.EXPECT().
-				Interfaces().
+			mockWiFi.On("Interfaces").
 				Return(test.interfaces, test.callError).
 				Once()
 
