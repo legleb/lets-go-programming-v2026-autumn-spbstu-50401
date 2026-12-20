@@ -7,7 +7,6 @@ import (
 	"testing"
 
 	"task-6/internal/db"
-
 	"github.com/DATA-DOG/go-sqlmock"
 )
 
