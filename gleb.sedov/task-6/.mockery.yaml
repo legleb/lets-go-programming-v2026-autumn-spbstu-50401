@@ -1,0 +1,15 @@
+with-expecter: true
+resolve-type-alias: false
+disable-version-string: true
+issue-845-fix: true
+
+packages:
+  task-6/internal/wifi:
+    config:
+      dir: internal/wifi
+      filename: mock_WiFiHandle.go
+      mockname: MockWiFiHandle
+      outpkg: wifi
+      inpackage: true
+    interfaces:
+      WiFiHandle:
