@@ -1,16 +1,19 @@
-
-package wifi
+package wifi_test
 
 import (
 	"errors"
 	"net"
-	"reflect"
 	"testing"
 
 	"github.com/mdlayher/wifi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	wifiMocks "task-6/internal/wifi"
+	wifiService "task-6/internal/wifi"
 )
+
+var errWiFiUnavailable = errors.New("wifi unavailable")
 
 func TestWiFiServiceGetAddresses(t *testing.T) {
 	tests := []struct {
@@ -43,20 +46,20 @@ func TestWiFiServiceGetAddresses(t *testing.T) {
 		},
 		{
 			name:      "interfaces error",
-			callError: errors.New("wifi unavailable"),
+			callError: errWiFiUnavailable,
 		},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			mockWiFi := NewMockWiFiHandle(t)
+			mockWiFi := wifiMocks.NewMockWiFiHandle(t)
 
 			mockWiFi.EXPECT().
 				Interfaces().
 				Return(test.interfaces, test.callError).
 				Once()
 
-			service := New(mockWiFi)
+			service := wifiService.New(mockWiFi)
 
 			got, err := service.GetAddresses()
 
@@ -68,7 +71,7 @@ func TestWiFiServiceGetAddresses(t *testing.T) {
 			}
 
 			require.NoError(t, err)
-			assert.True(t, reflect.DeepEqual(got, test.want))
+			assert.Equal(t, test.want, got)
 		})
 	}
 }
@@ -96,20 +99,20 @@ func TestWiFiServiceGetNames(t *testing.T) {
 		},
 		{
 			name:      "interfaces error",
-			callError: errors.New("wifi unavailable"),
+			callError: errWiFiUnavailable,
 		},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			mockWiFi := NewMockWiFiHandle(t)
+			mockWiFi := wifiMocks.NewMockWiFiHandle(t)
 
 			mockWiFi.EXPECT().
 				Interfaces().
 				Return(test.interfaces, test.callError).
 				Once()
 
-			service := New(mockWiFi)
+			service := wifiService.New(mockWiFi)
 
 			got, err := service.GetNames()
 

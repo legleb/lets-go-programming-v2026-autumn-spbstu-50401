@@ -1,4 +1,3 @@
-
 package db
 
 import (
@@ -8,6 +7,11 @@ import (
 	"testing"
 
 	"github.com/DATA-DOG/go-sqlmock"
+)
+
+var (
+	errConnectionFailed = errors.New("connection failed")
+	errIterationFailed  = errors.New("iteration failed")
 )
 
 func TestDBServiceGetNames(t *testing.T) {
@@ -51,7 +55,7 @@ func testGetNames(
 		},
 		{
 			name:       "query error",
-			queryError: errors.New("connection failed"),
+			queryError: errConnectionFailed,
 			wantError:  "db query",
 		},
 		{
@@ -64,7 +68,7 @@ func testGetNames(
 			name: "rows error",
 			rows: sqlmock.NewRows([]string{"name"}).
 				AddRow("Alice").
-				RowError(0, errors.New("iteration failed")),
+				RowError(0, errIterationFailed),
 			wantError: "rows error",
 		},
 	}
